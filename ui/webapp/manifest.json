@@ -9,7 +9,7 @@
     "description": "{{appDescription}}",
     "dataSources": {
       "mainService": {
-        "uri": "/sap/opu/odata4/sap/zui_pm_equipment_o4/srvd/sap/zui_pm_equipment/0001/",
+        "uri": "/sap/opu/odata4/sap/zdemopm/srvd/sap/zui_pm_equipment/0001/",
         "type": "OData",
         "settings": {
           "annotations": [],
