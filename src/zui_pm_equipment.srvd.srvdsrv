@@ -1,0 +1,4 @@
+@EndUserText.label: 'PM Equipment Mass Upload UI Service'
+define service ZUI_PM_EQUIPMENT {
+  expose ZC_PMEquipLoad as EquipmentUploads;
+}

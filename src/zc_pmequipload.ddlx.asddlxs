@@ -1,0 +1,58 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: { typeName: 'Equipo PM', typeNamePlural: 'Carga de equipos PM',
+                  title: { value: 'EquipmentName' }, description: { value: 'ExternalID' } }
+annotate entity ZC_PMEquipLoad with
+{
+  @UI.hidden: true
+  UploadUUID;
+
+  @UI.lineItem: [ { position: 10, importance: #HIGH },
+                  { type: #FOR_ACTION, dataAction: 'Process', label: 'Crear equipo SAP', position: 5 } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  ExternalID;
+
+  @UI.lineItem: [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  EquipmentName;
+
+  @UI.lineItem: [ { position: 30, importance: #HIGH } ]
+  @UI.identification: [ { position: 30 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  EquipmentCategory;
+
+  @UI.lineItem: [ { position: 40 } ]
+  @UI.identification: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  MaintenancePlant;
+
+  @UI.identification: [ { position: 50 } ]
+  PlanningPlant;
+  @UI.identification: [ { position: 60 } ]
+  PlantSection;
+  @UI.lineItem: [ { position: 50 } ]
+  @UI.identification: [ { position: 70 } ]
+  FunctionalLocation;
+  @UI.identification: [ { position: 80 } ]
+  CostCenter;
+  @UI.identification: [ { position: 90 } ]
+  Manufacturer;
+  @UI.identification: [ { position: 100 } ]
+  ManufacturerModel;
+  @UI.identification: [ { position: 110 } ]
+  ManufacturerSerialNumber;
+  @UI.identification: [ { position: 120 } ]
+  ConstructionYear;
+  @UI.identification: [ { position: 130 } ]
+  ConstructionMonth;
+  @UI.identification: [ { position: 140 } ]
+  StartupDate;
+
+  @UI.lineItem: [ { position: 60, importance: #HIGH } ]
+  @UI.selectionField: [ { position: 40 } ]
+  ProcessingStatus;
+  @UI.lineItem: [ { position: 70, importance: #HIGH } ]
+  SAPEquipment;
+  @UI.lineItem: [ { position: 80 } ]
+  ProcessingMessage;
+}

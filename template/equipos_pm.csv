@@ -1,0 +1,2 @@
+ExternalID;EquipmentName;EquipmentCategory;MaintenancePlant;PlanningPlant;PlantSection;FunctionalLocation;CostCenter;Manufacturer;ManufacturerModel;ManufacturerSerialNumber;ConstructionYear;ConstructionMonth;StartupDate
+EXT-0001;Bomba centrífuga P-100;M;1000;1000;001;1000-AREA1-P100;CC1000;ACME;CP-200;SN-000001;2025;06;20250615

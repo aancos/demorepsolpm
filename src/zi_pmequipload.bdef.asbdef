@@ -1,0 +1,52 @@
+managed implementation in class zbp_i_pmequipload unique;
+strict ( 2 );
+
+define behavior for ZI_PMEquipLoad alias EquipmentUpload
+persistent table zpm_eq_upload
+lock master
+authorization master ( global )
+etag master LocalLastChangedAt
+{
+  create;
+  update;
+  delete;
+  action ( features : instance ) Process result [1] $self;
+  determination setInitialStatus on modify { create; }
+  validation validateUpload on save
+  {
+    create;
+    update;
+    field EquipmentName, EquipmentCategory, MaintenancePlant, ConstructionYear, ConstructionMonth;
+  }
+  field ( numbering : managed, readonly ) UploadUUID;
+  field ( readonly ) ProcessingStatus, SAPEquipment, ProcessingMessage,
+                     LocalCreatedBy, LocalCreatedAt, LocalLastChangedBy,
+                     LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) EquipmentName, EquipmentCategory, MaintenancePlant;
+  mapping for zpm_eq_upload
+  {
+    UploadUUID = upload_uuid;
+    ExternalID = external_id;
+    EquipmentName = equipment_name;
+    EquipmentCategory = equipment_category;
+    MaintenancePlant = maintenance_plant;
+    PlanningPlant = planning_plant;
+    PlantSection = plant_section;
+    FunctionalLocation = functional_location;
+    CostCenter = cost_center;
+    Manufacturer = manufacturer;
+    ManufacturerModel = manufacturer_model;
+    ManufacturerSerialNumber = manufacturer_serial;
+    ConstructionYear = construction_year;
+    ConstructionMonth = construction_month;
+    StartupDate = startup_date;
+    ProcessingStatus = processing_status;
+    SAPEquipment = sap_equipment;
+    ProcessingMessage = processing_message;
+    LocalCreatedBy = local_created_by;
+    LocalCreatedAt = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt = last_changed_at;
+  }
+}
