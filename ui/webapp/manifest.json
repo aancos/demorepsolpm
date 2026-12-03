@@ -4,7 +4,7 @@
     "id": "zrepsol.pm.equipment",
     "type": "application",
     "i18n": "i18n/i18n.properties",
-    "applicationVersion": { "version": "1.0.0" },
+    "applicationVersion": { "version": "1.0.1" },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "dataSources": {
