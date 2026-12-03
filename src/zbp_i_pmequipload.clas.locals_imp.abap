@@ -166,7 +166,7 @@ CLASS lsc_zi_pmequipload IMPLEMENTATION.
           SET processing_status = 'ERROR',
               processing_message = @return-message
           WHERE upload_uuid = @upload-UploadUUID.
-        APPEND VALUE #( %tky = upload-%tky
+        APPEND VALUE #( %key = upload-%key
           %msg = new_message_with_text(
             severity = if_abap_behv_message=>severity-error
             text = return-message ) ) TO reported-equipmentupload.
@@ -176,7 +176,7 @@ CLASS lsc_zi_pmequipload IMPLEMENTATION.
               sap_equipment = @equipment,
               processing_message = 'Equipo creado correctamente'
           WHERE upload_uuid = @upload-UploadUUID.
-        APPEND VALUE #( %tky = upload-%tky
+        APPEND VALUE #( %key = upload-%key
           %msg = new_message_with_text(
             severity = if_abap_behv_message=>severity-success
             text = |Equipo { equipment } creado| ) ) TO reported-equipmentupload.
