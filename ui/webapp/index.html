@@ -4,13 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Carga masiva de equipos PM</title>
+  <style>
+    html, body, body > div, #container, #container-uiarea {
+      height: 100%;
+    }
+  </style>
   <script id="sap-ui-bootstrap"
     src="resources/sap-ui-core.js"
     data-sap-ui-theme="sap_horizon"
     data-sap-ui-resourceroots='{"zrepsol.pm.equipment":"./"}'
-    data-sap-ui-compat-version="edge"
+    data-sap-ui-compatVersion="edge"
     data-sap-ui-async="true"
-    data-sap-ui-on-init="module:sap/ui/core/ComponentSupport"></script>
+    data-sap-ui-frameOptions="trusted"
+    data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"></script>
 </head>
 <body class="sapUiBody sapUiSizeCompact">
   <div data-sap-ui-component data-name="zrepsol.pm.equipment" data-id="container" data-settings='{"id":"zrepsol.pm.equipment"}'></div>
