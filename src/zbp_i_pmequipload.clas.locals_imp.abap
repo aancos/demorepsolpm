@@ -112,7 +112,7 @@ CLASS lhc_equipmentupload IMPLEMENTATION.
         planplant = upload-PlanningPlant
         plsectn = upload-PlantSection
         costcenter = upload-CostCenter
-        manufacture = upload-Manufacturer
+        manfacture = upload-Manufacturer
         manmodel = upload-ManufacturerModel
         manserno = upload-ManufacturerSerialNumber
         constyear = upload-ConstructionYear
@@ -121,8 +121,10 @@ CLASS lhc_equipmentupload IMPLEMENTATION.
                              ELSE upload-StartupDate ) ).
       DATA(specific) = VALUE bapi_itob_eq_only( equicatgry = upload-EquipmentCategory ).
       DATA(installation) = VALUE bapi_itob_eq_install( funcloc = upload-FunctionalLocation ).
-      DATA(valid_date) = COND bapi_itob_parms-inst_date(
-        WHEN upload-StartupDate IS INITIAL THEN sy-datum ELSE upload-StartupDate ).
+      DATA valid_date TYPE bapi_itob_parms-inst_date.
+      valid_date = COND #( WHEN upload-StartupDate IS INITIAL
+                           THEN sy-datum
+                           ELSE upload-StartupDate ).
       DATA equipment TYPE bapi_itob_parms-equipment.
       DATA return TYPE bapiret2.
 

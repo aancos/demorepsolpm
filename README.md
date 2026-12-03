@@ -18,6 +18,7 @@ La tabla de staging no almacena credenciales ni llama al propio sistema por HTTP
 1. Crea o selecciona el paquete transportable `ZREPSOLPM` con language version **Standard ABAP**.
 2. En abapGit crea un repositorio online para `https://github.com/aancos/demorepsolpm.git` asociado a `ZREPSOLPM`.
 3. Ejecuta `Pull`, asigna una orden Workbench y activa todos los objetos.
+   Si existió un Pull previo con objetos inactivos, abre `ZBP_I_PMEQUIPLOAD` en ADT, ejecuta **Activate** y comprueba que la vista Problems no contenga errores antes de probar la aplicación.
 4. Ejecuta ATC con la variante acordada para el sistema.
 5. Crea en ADT un service binding **OData V4 - UI** para `ZUI_PM_EQUIPMENT`, actívalo y publícalo.
 6. Prueba `EquipmentUploads` en Fiori Elements Preview.
