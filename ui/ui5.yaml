@@ -16,7 +16,7 @@ server:
     - name: fiori-tools-proxy
       afterMiddleware: compression
       configuration:
-        ignoreCertError: false
+        ignoreCertErrors: false
         backend:
           - path: /sap
             destination: S4D_Antonio
