@@ -58,7 +58,7 @@
           "earlyRequests": true,
           "synchronizationMode": "None",
           "groupId": "$auto",
-          "updateGroupId": "csvImport"
+          "updateGroupId": "$auto"
         }
       }
     },
