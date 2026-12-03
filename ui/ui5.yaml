@@ -26,6 +26,7 @@ server:
             - /resources
             - /test-resources
           url: https://ui5.sap.com
+        version: "1.120.52"
     - name: fiori-tools-appreload
       afterMiddleware: compression
       configuration:
