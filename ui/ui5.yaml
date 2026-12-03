@@ -5,7 +5,7 @@ metadata:
 type: application
 framework:
   name: SAPUI5
-  version: "1.120.0"
+  version: "1.120.52"
   libraries:
     - name: sap.fe.templates
     - name: sap.m

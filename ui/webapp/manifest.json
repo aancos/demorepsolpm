@@ -36,7 +36,7 @@
   "sap.ui5": {
     "flexEnabled": true,
     "dependencies": {
-      "minUI5Version": "1.120.0",
+      "minUI5Version": "1.120.52",
       "libs": {
         "sap.fe.templates": {},
         "sap.m": {},
