@@ -20,7 +20,7 @@ La tabla de staging no almacena credenciales ni llama al propio sistema por HTTP
 3. Ejecuta `Pull`, asigna una orden Workbench y activa todos los objetos.
    Si existió un Pull previo con objetos inactivos, abre `ZBP_I_PMEQUIPLOAD` en ADT, ejecuta **Activate** y comprueba que la vista Problems no contenga errores antes de probar la aplicación.
 4. Ejecuta ATC con la variante acordada para el sistema.
-5. Crea en ADT el service binding **OData V4 - UI** `ZDEMOPM` para la service definition `ZUI_PM_EQUIPMENT`, actívalo y publícalo.
+5. Crea en ADT el service binding **OData V4 - UI** `ZCARGAPM` para la service definition `ZUI_PM_EQUIPMENT`, actívalo y publícalo.
 6. Prueba `EquipmentUploads` en Fiori Elements Preview.
 
 ## Aplicación SAPUI5 para BAS
@@ -34,7 +34,7 @@ Configuración incluida:
 - Repositorio UI5 ABAP: `ZPMEQUIPLOAD`.
 - Paquete: `ZREPSOLPM`.
 - Orden: `S4DK900499`.
-- Binding esperado: `ZDEMOPM`, versión `0001`.
+- Binding esperado: `ZCARGAPM`, versión `0001`.
 
 Antes de ejecutar la interfaz, comprueba en `ui/webapp/manifest.json` que la URI coincide exactamente con la URL mostrada por el service binding publicado. Si el binding tiene otro nombre o versión, actualiza solamente `sap.app/dataSources/mainService/uri`.
 
