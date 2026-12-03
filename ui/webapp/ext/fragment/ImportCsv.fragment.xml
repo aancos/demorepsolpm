@@ -1,0 +1,19 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified">
+  <Dialog id="importCsvDialog" title="{i18n>dialogTitle}" contentWidth="52rem" stretchOnPhone="true">
+    <VBox class="sapUiMediumMargin" renderType="Bare">
+      <u:FileUploader id="csvFileUploader" width="100%" fileType="csv" mimeType="text/csv,application/vnd.ms-excel"
+        sameFilenameAllowed="true" uploadOnChange="false" change=".onCsvFileSelected"
+        buttonText="{i18n>chooseFile}" />
+      <MessageStrip class="sapUiSmallMarginTop" text="{csvImport>/message}" type="{csvImport>/messageType}"
+        showIcon="true" visible="{= !!${csvImport>/message} }" />
+      <Title class="sapUiMediumMarginTop" text="Vista previa" level="H4" visible="{= ${csvImport>/rowsCount} > 0 }" />
+      <TextArea width="100%" rows="9" editable="false" value="{csvImport>/preview}"
+        visible="{= ${csvImport>/rowsCount} > 0 }" />
+    </VBox>
+    <beginButton>
+      <Button text="{i18n>confirmImport}" type="Emphasized" enabled="{= ${csvImport>/rowsCount} > 0 &amp;&amp; ${csvImport>/errorsCount} === 0 }"
+        press=".onConfirmCsvImport" />
+    </beginButton>
+    <endButton><Button text="{i18n>cancel}" press=".onCancelCsvImport" /></endButton>
+  </Dialog>
+</core:FragmentDefinition>

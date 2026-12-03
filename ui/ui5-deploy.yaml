@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+specVersion: "4.0"
+metadata:
+  name: zrepsol.pm.equipment
+type: application
+resources:
+  configuration:
+    propertiesFileSourceEncoding: UTF-8
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: S4D_Antonio
+          client: "100"
+        app:
+          name: ZPMEQUIPLOAD
+          description: Carga masiva de equipos PM
+          package: ZREPSOLPM
+          transport: S4DK900499
+        exclude:
+          - /test/
+          - /localService/

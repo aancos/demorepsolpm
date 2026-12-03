@@ -22,9 +22,38 @@ La tabla de staging no almacena credenciales ni llama al propio sistema por HTTP
 5. Crea en ADT un service binding **OData V4 - UI** para `ZUI_PM_EQUIPMENT`, actívalo y publícalo.
 6. Prueba `EquipmentUploads` en Fiori Elements Preview.
 
-## Carga de datos
+## Aplicación SAPUI5 para BAS
 
-La entidad expone altas múltiples de staging y la acción de creación por selección. La plantilla CSV fija el contrato de integración para una extensión de interfaz o una carga OData. Fiori Elements estándar no incorpora un selector/importador CSV; para una experiencia de fichero en Launchpad será necesaria una pequeña extensión SAPUI5 que convierta el CSV en operaciones `POST` sobre `EquipmentUploads`.
+El directorio `ui/` contiene una aplicación Fiori Elements OData V4 con una extensión de List Report. El botón **Importar CSV** lee el fichero en el navegador, valida su estructura y crea las filas de staging mediante un batch OData. No se persiste el fichero original.
+
+Configuración incluida:
+
+- Destino BAS: `S4D_Antonio`.
+- Mandante: `100`.
+- Repositorio UI5 ABAP: `ZPMEQUIPLOAD`.
+- Paquete: `ZREPSOLPM`.
+- Orden: `S4DK900499`.
+- Binding esperado: `ZUI_PM_EQUIPMENT_O4`, versión `0001`.
+
+Antes de ejecutar la interfaz, comprueba en `ui/webapp/manifest.json` que la URI coincide exactamente con la URL mostrada por el service binding publicado. Si el binding tiene otro nombre o versión, actualiza solamente `sap.app/dataSources/mainService/uri`.
+
+En el terminal de BAS:
+
+```bash
+cd ui
+npm install
+npm start
+```
+
+Para desplegarla en el repositorio UI5 de S/4HANA:
+
+```bash
+npm run deploy
+```
+
+El despliegue usa el destino `S4D_Antonio`; no almacena usuario ni contraseña. El fichero de ejemplo está en `template/equipos_pm.csv`.
+
+Después de importar, selecciona las filas de staging y ejecuta **Crear equipo SAP**. La importación CSV no ejecuta automáticamente `BAPI_EQUI_CREATE`.
 
 ## Comprobaciones obligatorias en SAP
 

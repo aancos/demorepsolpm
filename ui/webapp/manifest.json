@@ -1,0 +1,109 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zrepsol.pm.equipment",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_pm_equipment_o4/srvd/sap/zui_pm_equipment/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "PMEquipmentUpload-display": {
+          "semanticObject": "PMEquipmentUpload",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": { "icon": "sap-icon://technical-object" },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": false }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.fe.templates": {},
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.unified": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": { "bundleName": "zrepsol.pm.equipment.i18n.i18n" }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "synchronizationMode": "None",
+          "groupId": "$auto",
+          "updateGroupId": "csvImport"
+        }
+      }
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController#zrepsol.pm.equipment::EquipmentUploadsList": {
+            "controllerName": "zrepsol.pm.equipment.ext.controller.ListReportExt"
+          }
+        }
+      }
+    },
+    "routing": {
+      "routes": [
+        { "pattern": ":?query:", "name": "EquipmentUploadsList", "target": "EquipmentUploadsList" }
+      ],
+      "targets": {
+        "EquipmentUploadsList": {
+          "type": "Component",
+          "id": "EquipmentUploadsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/EquipmentUploads",
+              "variantManagement": "Page",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": { "type": "ResponsiveTable", "selectionMode": "Multi" },
+                  "actions": {
+                    "ImportCSV": {
+                      "text": "{i18n>importCsv}",
+                      "press": ".extension.zrepsol.pm.equipment.ext.controller.ListReportExt.onImportCsv",
+                      "requiresSelection": false,
+                      "visible": true,
+                      "enabled": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true }
+  },
+  "sap.fiori": { "registrationIds": [], "archeType": "transactional" }
+}

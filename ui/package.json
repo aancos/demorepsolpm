@@ -1,0 +1,15 @@
+{
+  "name": "zrepsol-pm-equipment-upload",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fiori Elements CSV import for PM equipment staging",
+  "scripts": {
+    "start": "fiori run --open test/flpSandbox.html#PMEquipmentUpload-display",
+    "build": "ui5 build --clean-dest",
+    "deploy": "fiori deploy --config ui5-deploy.yaml"
+  },
+  "devDependencies": {
+    "@sap/ux-ui5-tooling": "^1.20.0",
+    "@ui5/cli": "^4.1.0"
+  }
+}
