@@ -1,0 +1,29 @@
+{
+  "applications": {
+    "PMEquipmentUpload-display": {
+      "title": "Carga masiva de equipos PM",
+      "description": "Importación CSV y creación de equipos de mantenimiento"
+    }
+  },
+  "services": {
+    "LaunchPage": {
+      "adapter": {
+        "config": {
+          "groups": []
+        }
+      }
+    },
+    "NavTargetResolution": {
+      "adapter": {
+        "config": {
+          "applications": {
+            "PMEquipmentUpload-display": {
+              "additionalInformation": "SAPUI5.Component=zrepsol.pm.equipment",
+              "url": "/"
+            }
+          }
+        }
+      }
+    }
+  }
+}
