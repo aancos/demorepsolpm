@@ -12,6 +12,11 @@ CLASS lhc_equipmentupload DEFINITION INHERITING FROM cl_abap_behavior_handler.
       IMPORTING keys FOR ACTION EquipmentUpload~Process RESULT result.
 ENDCLASS.
 
+CLASS lsc_zi_pmequipload DEFINITION INHERITING FROM cl_abap_behavior_saver.
+  PROTECTED SECTION.
+    METHODS save_modified REDEFINITION.
+ENDCLASS.
+
 CLASS lhc_equipmentupload IMPLEMENTATION.
   METHOD get_global_authorizations.
     result-%create = if_abap_behv=>auth-allowed.
@@ -106,6 +111,22 @@ CLASS lhc_equipmentupload IMPLEMENTATION.
         CONTINUE.
       ENDIF.
 
+      MODIFY ENTITIES OF ZI_PMEquipLoad IN LOCAL MODE
+        ENTITY EquipmentUpload UPDATE FIELDS ( ProcessingStatus ProcessingMessage )
+        WITH VALUE #( ( %tky = upload-%tky ProcessingStatus = 'PROCESSING'
+                        ProcessingMessage = 'Pendiente de creación en SAP' ) ).
+    ENDLOOP.
+
+    READ ENTITIES OF ZI_PMEquipLoad IN LOCAL MODE
+      ENTITY EquipmentUpload ALL FIELDS WITH CORRESPONDING #( keys ) RESULT DATA(processed).
+    result = VALUE #( FOR row IN processed ( %tky = row-%tky %param = row ) ).
+  ENDMETHOD.
+ENDCLASS.
+
+CLASS lsc_zi_pmequipload IMPLEMENTATION.
+  METHOD save_modified.
+    LOOP AT update-equipmentupload INTO DATA(upload)
+      WHERE ProcessingStatus = 'PROCESSING'.
       DATA(general) = VALUE bapi_itob(
         descript = upload-EquipmentName
         maintplant = upload-MaintenancePlant
@@ -119,41 +140,47 @@ CLASS lhc_equipmentupload IMPLEMENTATION.
         constmonth = upload-ConstructionMonth
         start_from = COND #( WHEN upload-StartupDate IS INITIAL THEN sy-datum
                              ELSE upload-StartupDate ) ).
-      DATA(specific) = VALUE bapi_itob_eq_only( equicatgry = upload-EquipmentCategory ).
-      DATA(installation) = VALUE bapi_itob_eq_install( funcloc = upload-FunctionalLocation ).
-      DATA valid_date TYPE bapi_itob_parms-inst_date.
-      valid_date = COND #( WHEN upload-StartupDate IS INITIAL
-                           THEN sy-datum
-                           ELSE upload-StartupDate ).
+      DATA(specific) = VALUE bapi_itob_eq_only(
+        equicatgry = upload-EquipmentCategory ).
+      DATA(installation) = VALUE bapi_itob_eq_install(
+        funcloc = upload-FunctionalLocation ).
+      DATA(valid_date) = CONV bapi_itob_parms-inst_date(
+        COND d( WHEN upload-StartupDate IS INITIAL
+                THEN sy-datum
+                ELSE upload-StartupDate ) ).
       DATA equipment TYPE bapi_itob_parms-equipment.
       DATA return TYPE bapiret2.
 
       CALL FUNCTION 'BAPI_EQUI_CREATE'
-        EXPORTING data_general = general data_specific = specific
-                  valid_date = valid_date data_install = installation
-        IMPORTING equipment = equipment return = return.
+        EXPORTING
+          data_general  = general
+          data_specific = specific
+          valid_date    = valid_date
+          data_install  = installation
+        IMPORTING
+          equipment     = equipment
+          return        = return.
 
       IF return-type CA 'AEX'.
-        MODIFY ENTITIES OF ZI_PMEquipLoad IN LOCAL MODE
-          ENTITY EquipmentUpload UPDATE FIELDS ( ProcessingStatus ProcessingMessage )
-          WITH VALUE #( ( %tky = upload-%tky ProcessingStatus = 'ERROR'
-                          ProcessingMessage = return-message ) ).
-        APPEND VALUE #( %tky = upload-%tky %msg = new_message_with_text(
-          severity = if_abap_behv_message=>severity-error text = return-message ) )
-          TO reported-equipmentupload.
+        UPDATE zpm_eq_upload
+          SET processing_status = 'ERROR',
+              processing_message = @return-message
+          WHERE upload_uuid = @upload-UploadUUID.
+        APPEND VALUE #( %tky = upload-%tky
+          %msg = new_message_with_text(
+            severity = if_abap_behv_message=>severity-error
+            text = return-message ) ) TO reported-equipmentupload.
       ELSE.
-        MODIFY ENTITIES OF ZI_PMEquipLoad IN LOCAL MODE
-          ENTITY EquipmentUpload UPDATE FIELDS ( ProcessingStatus SAPEquipment ProcessingMessage )
-          WITH VALUE #( ( %tky = upload-%tky ProcessingStatus = 'SUCCESS'
-                          SAPEquipment = equipment ProcessingMessage = 'Equipo creado correctamente' ) ).
-        APPEND VALUE #( %tky = upload-%tky %msg = new_message_with_text(
-          severity = if_abap_behv_message=>severity-success
-          text = |Equipo { equipment } creado| ) ) TO reported-equipmentupload.
+        UPDATE zpm_eq_upload
+          SET processing_status = 'SUCCESS',
+              sap_equipment = @equipment,
+              processing_message = 'Equipo creado correctamente'
+          WHERE upload_uuid = @upload-UploadUUID.
+        APPEND VALUE #( %tky = upload-%tky
+          %msg = new_message_with_text(
+            severity = if_abap_behv_message=>severity-success
+            text = |Equipo { equipment } creado| ) ) TO reported-equipmentupload.
       ENDIF.
     ENDLOOP.
-
-    READ ENTITIES OF ZI_PMEquipLoad IN LOCAL MODE
-      ENTITY EquipmentUpload ALL FIELDS WITH CORRESPONDING #( keys ) RESULT DATA(processed).
-    result = VALUE #( FOR row IN processed ( %tky = row-%tky %param = row ) ).
   ENDMETHOD.
 ENDCLASS.

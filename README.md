@@ -11,7 +11,7 @@ Aplicación RAP para preparar, validar y crear equipos PM en SAP S/4HANA 2023 on
 - Estado y mensaje individual por registro; una fila procesada correctamente no puede reprocesarse.
 - Plantilla de intercambio en `template/equipos_pm.csv`.
 
-La tabla de staging no almacena credenciales ni llama al propio sistema por HTTP. La BAPI se ejecuta en la misma LUW de la acción RAP y el framework realiza el commit al finalizar correctamente la petición.
+La tabla de staging no almacena credenciales ni llama al propio sistema por HTTP. La acción RAP marca las filas para procesar y `BAPI_EQUI_CREATE` se ejecuta mediante `with additional save` en la fase tardía `save_modified`; el framework realiza el commit al finalizar la petición.
 
 ## Instalación
 

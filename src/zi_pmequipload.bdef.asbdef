@@ -3,6 +3,7 @@ strict ( 2 );
 
 define behavior for ZI_PMEquipLoad alias EquipmentUpload
 persistent table zpm_eq_upload
+with additional save with full data
 lock master
 authorization master ( global )
 etag master LocalLastChangedAt
